@@ -10,15 +10,15 @@ export function ProjectsStrip({ onNavigate }: ProjectsStripProps) {
     <section
       id="projetos"
       className="projects-strip-section"
-      aria-label="Projetos em produção e demonstrações da lastral"
+      aria-label="Projetos finalizados e demonstrações da lastral"
     >
       <div className="container">
         <div className="projects-strip-head blur-reveal">
           <span className="projects-strip-label">
-            Em produção e demonstrações
+            Projetos finalizados e demonstrações
           </span>
           <span className="projects-strip-hint">
-            Abra os projetos publicados ou explore cada página de solução
+            Abra os projetos finalizados ou explore cada página de solução
           </span>
         </div>
 

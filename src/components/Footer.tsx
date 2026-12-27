@@ -55,7 +55,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div>
-            <p className="footer-col-title">Em produção</p>
+            <p className="footer-col-title">Projetos finalizados</p>
             <ul className="footer-links">
               {PROJECTS_STRIP.filter((p) => p.external).map((p) => (
                 <li key={p.name}>

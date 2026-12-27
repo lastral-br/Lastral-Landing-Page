@@ -6,7 +6,11 @@ interface HeroShowcaseProps {
   onNavigate: (path: string) => void;
 }
 
-const AUTO_CYCLE_MS = 2800;
+const AUTO_CYCLE_MS = 2000;
+const INITIAL_INDEX = Math.max(
+  0,
+  SOLUTIONS.findIndex((item) => item.id === "software-personalizado")
+);
 
 function getDeckPositionClass(index: number, activeIndex: number, total: number) {
   let diff = index - activeIndex;
@@ -21,7 +25,7 @@ function getDeckPositionClass(index: number, activeIndex: number, total: number)
 }
 
 export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(INITIAL_INDEX);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {

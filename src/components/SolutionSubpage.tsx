@@ -42,15 +42,7 @@ export function SolutionSubpage({ solution, onNavigate }: SolutionSubpageProps) 
                 {solution.subpage.heroLead}
               </p>
 
-              <div
-                className="blur-reveal"
-                style={{
-                  marginTop: "26px",
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "12px",
-                }}
-              >
+              <div className="subpage-hero-actions blur-reveal">
                 <a
                   className="btn btn-blue"
                   href={ctaLink}

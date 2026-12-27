@@ -346,14 +346,14 @@ export const PROJECTS_STRIP: ProjectTile[] = [
   {
     name: "Órion Elite",
     subtitle: "Clube de Tiro com Arco da Paraíba",
-    tag: "Em produção",
+    tag: "Finalizado",
     href: "https://oriontirocomarco.vercel.app/",
     external: true,
   },
   {
     name: "Plataforma Pedro Gomide",
     subtitle: "Software educacional ENEM sob medida",
-    tag: "Em produção",
+    tag: "Finalizado",
     href: "https://plataformapedrogomide.vercel.app/",
     external: true,
   },

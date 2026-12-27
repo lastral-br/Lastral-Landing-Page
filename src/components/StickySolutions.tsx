@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SOLUTIONS } from "../data/lastralData";
 
@@ -8,6 +8,8 @@ interface StickySolutionsProps {
 
 export function StickySolutions({ onNavigate }: StickySolutionsProps) {
   const [activeId, setActiveId] = useState(SOLUTIONS[0].id);
+  const railRef = useRef<HTMLElement | null>(null);
+  const railItemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
     const sections = SOLUTIONS.map((item) =>
@@ -34,6 +36,21 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
+
+  // Keep active horizontal pill centered inside the mobile sticky rail without triggering vertical scroll
+  useEffect(() => {
+    const rail = railRef.current;
+    const btn = railItemRefs.current[activeId];
+    if (!rail || !btn) return;
+    if (rail.scrollWidth <= rail.clientWidth) return;
+
+    const targetLeft =
+      btn.offsetLeft - rail.clientWidth / 2 + btn.offsetWidth / 2;
+    rail.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
+  }, [activeId]);
 
   const scrollToSolution = (anchorId: string, id: string) => {
     setActiveId(id);
@@ -65,12 +82,15 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
       <div className="container">
         <div className="sticky-shell">
           <aside className="sticky-aside" aria-label="Navegação das soluções">
-            <nav className="sticky-rail">
+            <nav ref={railRef} className="sticky-rail">
               {SOLUTIONS.map((item) => {
                 const isActive = item.id === activeId;
                 return (
                   <button
                     key={item.id}
+                    ref={(el) => {
+                      railItemRefs.current[item.id] = el;
+                    }}
                     type="button"
                     className={`sticky-rail-item ${isActive ? "is-active" : ""}`}
                     onClick={() => scrollToSolution(item.anchorId, item.id)}
@@ -92,6 +112,10 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
                 className="stream-chapter"
               >
                 <div className="stream-chapter-head">
+                  <div className="stream-chapter-kicker">
+                    <span className="stream-chapter-title">{item.title}</span>
+                    <span className="stream-chapter-badge">{item.badge}</span>
+                  </div>
                   <h3 className="stream-headline blur-reveal">
                     {item.headlineStrong}
                     <span>{item.headlineSoft}</span>
