@@ -1,10 +1,12 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SOLUTIONS, WHATSAPP_URL } from "../data/lastralData";
 
 interface HeroShowcaseProps {
   onNavigate: (path: string) => void;
 }
+
+const AUTO_CYCLE_MS = 2800;
 
 function getDeckPositionClass(index: number, activeIndex: number, total: number) {
   let diff = index - activeIndex;
@@ -20,7 +22,18 @@ function getDeckPositionClass(index: number, activeIndex: number, total: number)
 
 export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = SOLUTIONS[activeIndex];
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SOLUTIONS.length);
+    }, AUTO_CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, [activeIndex, isPaused]);
 
   return (
     <section id="topo" className="hero-section" aria-labelledby="hero-heading">
@@ -76,27 +89,10 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
         <div
           className="apple-deck-wrap media-reveal"
           style={{ "--reveal-delay": "160ms" } as CSSProperties}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
         >
-          <div
-            className="apple-deck-tabs"
-            role="tablist"
-            aria-label="Selecione uma solução para visualizar"
-          >
-            {SOLUTIONS.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeIndex}
-                className={`deck-pill-btn ${idx === activeIndex ? "is-active" : ""}`}
-                onClick={() => setActiveIndex(idx)}
-              >
-                {item.shortTitle}
-              </button>
-            ))}
-          </div>
-
-          <div className="apple-deck-stage">
+          <div className="apple-deck-stage" aria-label="Vitrine interativa das soluções lastral">
             {SOLUTIONS.map((item, idx) => {
               const posClass = getDeckPositionClass(idx, activeIndex, SOLUTIONS.length);
               const isCenter = idx === activeIndex;
@@ -104,14 +100,26 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
                 <div
                   key={item.id}
                   className={`apple-window ${posClass}`}
-                  onClick={isCenter ? undefined : () => setActiveIndex(idx)}
-                  role={isCenter ? undefined : "button"}
-                  tabIndex={isCenter ? -1 : 0}
-                  aria-label={isCenter ? undefined : `Trazer ${item.title} para o centro`}
+                  onClick={
+                    isCenter
+                      ? () => onNavigate(`/solucoes/${item.slug}`)
+                      : () => setActiveIndex(idx)
+                  }
+                  role="button"
+                  tabIndex={0}
+                  aria-label={
+                    isCenter
+                      ? `Abrir página de ${item.title}`
+                      : `Trazer ${item.title} para o centro`
+                  }
                   onKeyDown={(e) => {
-                    if (!isCenter && (e.key === "Enter" || e.key === " ")) {
+                    if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setActiveIndex(idx);
+                      if (isCenter) {
+                        onNavigate(`/solucoes/${item.slug}`);
+                      } else {
+                        setActiveIndex(idx);
+                      }
                     }
                   }}
                 >
@@ -135,20 +143,6 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
                 </div>
               );
             })}
-          </div>
-
-          <div className="apple-deck-caption">
-            <p>
-              <strong>{current.title}:</strong> {current.summary}
-            </p>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => onNavigate(`/solucoes/${current.slug}`)}
-            >
-              Ver página de {current.shortTitle}
-              <ArrowRight size={14} aria-hidden="true" />
-            </button>
           </div>
         </div>
       </div>

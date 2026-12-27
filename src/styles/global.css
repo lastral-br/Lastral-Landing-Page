@@ -477,7 +477,7 @@ button {
 
 .apple-deck-stage {
   position: relative;
-  height: clamp(340px, 41vw, 540px);
+  height: clamp(380px, 46vw, 620px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -485,19 +485,20 @@ button {
 
 .apple-window {
   position: absolute;
-  width: min(860px, 76%);
-  border-radius: 18px;
+  width: min(980px, 84%);
+  border-radius: 20px;
   border: 1px solid var(--hairline);
   background: #ffffff;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   transition:
-    transform 480ms var(--ease-out-expo),
-    opacity 420ms ease,
-    box-shadow 420ms ease,
+    transform 560ms var(--ease-out-expo),
+    opacity 460ms ease,
+    box-shadow 460ms ease,
     border-color 220ms ease;
   will-change: transform, opacity;
+  cursor: pointer;
 }
 
 .apple-window.pos-center {
@@ -653,7 +654,7 @@ button {
     padding: 6px 12px;
   }
   .apple-deck-stage {
-    height: 250px;
+    height: 290px;
   }
   .apple-window {
     width: 100%;
