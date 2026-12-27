@@ -68,7 +68,7 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
             style={{ "--reveal-delay": "100ms" } as CSSProperties}
           >
             Criamos landing pages rápidas, software personalizado, automações no
-            WhatsApp, dashboards e cardápios digitais com opção 3D.
+            WhatsApp, dashboards e cardápios digitais.
           </p>
 
           <div

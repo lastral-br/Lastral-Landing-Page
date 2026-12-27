@@ -283,13 +283,13 @@ export const SOLUTIONS: SolutionItem[] = [
     id: "cardapio-digital",
     slug: "cardapio-digital",
     anchorId: "solucao-cardapio-digital",
-    title: "Cardápio Digital + 3D",
-    shortTitle: "Cardápio + 3D",
-    railMeta: "Pedido direto + 3D opcional",
-    badge: "3D sob demanda",
-    headlineStrong: "Cardápio ágil no celular com visualização 3D nos pratos estrela.",
+    title: "Cardápio Digital",
+    shortTitle: "Cardápio Digital",
+    railMeta: "Pedido direto no WhatsApp",
+    badge: "Food service",
+    headlineStrong: "Cardápio ágil no celular para o cliente escolher e pedir em segundos.",
     headlineSoft:
-      " Base leve para o cliente escolher e pedir direto com você, usando 3D como opcional onde aumenta o apelo visual.",
+      " Base leve, fotos bem apresentadas e resumo do pedido chegando organizado direto no WhatsApp da sua operação.",
     summary:
       "Experiência rápida pelo QR Code na mesa ou link da bio, mantendo a margem dos pedidos diretos com a casa.",
     image: "/previews/hero-cardapio.webp",
@@ -300,15 +300,15 @@ export const SOLUTIONS: SolutionItem[] = [
         body: "O cliente monta o pedido no celular em segundos e finaliza direto no WhatsApp da sua operação.",
       },
       {
-        title: "Modelagem 3D como adicional estratégico",
-        body: "Você não precisa modelar o menu inteiro. O 3D entra nos carros-chefe que mais chamam atenção e elevam o ticket.",
+        title: "Atualização prática no dia a dia",
+        body: "Altere preços, destaques, adicionais e itens esgotados sem depender de reimpressão ou PDF pesado.",
       },
     ],
     subpage: {
-      eyebrow: "Solução · Cardápio Digital + 3D",
+      eyebrow: "Solução · Cardápio Digital",
       heroTitle: "Seu cardápio mais rápido, bonito e pronto para pedido direto.",
       heroLead:
-        "Criamos uma vitrine mobile leve para restaurantes, hamburguerias e cafeterias receberem pedidos próprios, com a opção de incluir visualização 3D nos pratos principais.",
+        "Criamos uma vitrine mobile leve para restaurantes, hamburguerias e cafeterias receberem pedidos próprios com navegação rápida e visual profissional.",
       deliverablesTitle: "Como funciona na prática",
       deliverables: [
         {
@@ -320,15 +320,15 @@ export const SOLUTIONS: SolutionItem[] = [
           body: "O resumo chega pronto com itens, observações e endereço, economizando tempo no balcão.",
         },
         {
-          title: "Adicional 3D sob medida",
-          body: "Destaque seus pratos assinatura com visualização interativa 3D opcional, sem travar a atualização diária do restante do menu.",
+          title: "QR Code na mesa e link da bio",
+          body: "Funciona tanto para quem está no salão quanto para pedidos de entrega e retirada, fortalecendo o canal próprio da casa.",
         },
       ],
       forWhoTitle: "Ideal para",
       forWho: [
         "Restaurantes e hamburguerias que querem fortalecer o canal próprio além dos aplicativos de entrega.",
         "Casas com QR Code na mesa que hoje abrem um PDF pesado e difícil de ler no celular.",
-        "Marcas de gastronomia que querem diferenciar visualmente seus pratos principais.",
+        "Marcas de gastronomia que querem apresentar seus pratos com fotos leves e mais profissionalismo.",
       ],
     },
   },
@@ -358,7 +358,7 @@ export const PROJECTS_STRIP: ProjectTile[] = [
     external: true,
   },
   {
-    name: "Cardápio Digital + 3D",
+    name: "Cardápio Digital",
     subtitle: "Vitrine mobile para food service",
     tag: "Demonstração",
     href: "/solucoes/cardapio-digital",
@@ -494,8 +494,8 @@ export const FAQ_ITEMS = [
     a: "Sim. Quando uma ferramenta pronta não resolve o seu fluxo, construímos o sistema sob medida para a sua empresa, com login, painel e regras próprias, como fizemos na Plataforma Pedro Gomide.",
   },
   {
-    q: "No Cardápio Digital, preciso fazer 3D de todos os pratos?",
-    a: "Não. A base do cardápio funciona de forma leve para todo o menu. O 3D entra como opcional nos pratos principais que mais chamam atenção e ajudam a aumentar o pedido médio.",
+    q: "Como funciona o pedido no Cardápio Digital?",
+    a: "O cliente acessa pelo QR Code na mesa ou pelo link da bio, escolhe os itens e adicionais direto no celular e finaliza com o resumo pronto enviado para o WhatsApp da sua operação.",
   },
   {
     q: "Os projetos mostrados na página estão realmente no ar?",

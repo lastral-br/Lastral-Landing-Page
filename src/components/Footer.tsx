@@ -121,7 +121,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </span>
           <span>
             Landing Pages · Software Personalizado · Automação · Dashboards ·
-            Cardápio Digital + 3D
+            Cardápio Digital
           </span>
         </div>
       </div>
