@@ -25,9 +25,9 @@
   --hairline-strong: #cdd4e3;
   --hairline-dark: rgba(255, 255, 255, 0.1);
 
-  /* Brand typography unified to Space Grotesk across the entire site */
+  /* Display matches the official lastral logo (Space Grotesk); body uses Inter for crisp legibility */
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
