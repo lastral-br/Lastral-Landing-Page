@@ -125,18 +125,6 @@ export function Navbar({ activeNiche, onNavigate }: NavbarProps) {
             {item.label}
           </a>
         ))}
-        {activeNiche && (
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              setOpen(false);
-              onNavigate("/");
-            }}
-          >
-            Todos os nichos
-          </a>
-        )}
         <a
           className="btn btn-blue"
           href={ctaHref}

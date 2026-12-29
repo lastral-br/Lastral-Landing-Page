@@ -11,12 +11,9 @@ import { ScrollManifesto } from "./components/ScrollManifesto";
 import { SolutionSubpage } from "./components/SolutionSubpage";
 import { StickySolutions } from "./components/StickySolutions";
 import { WeeklyTimeline } from "./components/WeeklyTimeline";
-import {
-  HOME_META,
-  LEGACY_SOLUTION_REDIRECTS,
-  NICHES,
-} from "./data/lastralData";
+import { LEGACY_SOLUTION_REDIRECTS, NICHES } from "./data/lastralData";
 import { useBlurReveal } from "./hooks/useBlurReveal";
+import { getRouteSeo } from "./seo/seoMeta";
 
 function normalizePath(pathname: string) {
   return pathname.length > 1 && pathname.endsWith("/")
@@ -29,9 +26,21 @@ function resolveCanonicalPath(pathname: string) {
   return LEGACY_SOLUTION_REDIRECTS[clean] ?? clean;
 }
 
-export function App() {
+function upsertMeta(selector: string, attr: "content" | "href", value: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+interface AppProps {
+  initialPath?: string;
+}
+
+export function App({ initialPath }: AppProps = {}) {
   const [path, setPath] = useState(() =>
-    resolveCanonicalPath(window.location.pathname)
+    resolveCanonicalPath(
+      initialPath ??
+        (typeof window !== "undefined" ? window.location.pathname : "/")
+    )
   );
 
   useBlurReveal(path);
@@ -54,15 +63,19 @@ export function App() {
   const activeNiche = NICHES.find((n) => `/${n.slug}` === path);
 
   useEffect(() => {
-    document.title = activeNiche ? activeNiche.metaTitle : HOME_META.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) {
-      desc.setAttribute(
-        "content",
-        activeNiche ? activeNiche.metaDescription : HOME_META.description
-      );
-    }
-  }, [activeNiche]);
+    const seo = getRouteSeo(path);
+    document.title = seo.title;
+    upsertMeta('meta[name="description"]', "content", seo.description);
+    upsertMeta('link[rel="canonical"]', "href", seo.canonicalUrl);
+    upsertMeta('meta[property="og:title"]', "content", seo.title);
+    upsertMeta('meta[property="og:description"]', "content", seo.description);
+    upsertMeta('meta[property="og:url"]', "content", seo.canonicalUrl);
+    upsertMeta('meta[property="og:image"]', "content", seo.ogImageUrl);
+    upsertMeta('meta[property="og:image:alt"]', "content", seo.ogAlt);
+    upsertMeta('meta[name="twitter:title"]', "content", seo.title);
+    upsertMeta('meta[name="twitter:description"]', "content", seo.description);
+    upsertMeta('meta[name="twitter:image"]', "content", seo.ogImageUrl);
+  }, [path]);
 
   const navigate = (nextPath: string) => {
     const clean = resolveCanonicalPath(nextPath);

@@ -58,7 +58,7 @@ export function HeroShowcase({
     initialIndex ??
     Math.max(
       0,
-      items.findIndex((item) => item.id === "sob-medida")
+      items.findIndex((item) => item.id === "personalizado")
     );
   const [activeIndex, setActiveIndex] = useState(defaultIdx);
   const [isPaused, setIsPaused] = useState(false);
@@ -106,14 +106,17 @@ export function HeroShowcase({
         <div className="hero-header">
           {backToHomeLabel && (
             <div className="hero-back-row blur-reveal" style={{ "--reveal-delay": "0ms" } as CSSProperties}>
-              <button
-                type="button"
+              <a
+                href="/"
                 className="subpage-back hero-back-btn"
-                onClick={() => onNavigate("/")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/");
+                }}
               >
                 <ArrowLeft size={15} aria-hidden="true" />
                 <span>{backToHomeLabel}</span>
-              </button>
+              </a>
             </div>
           )}
 

@@ -1,3 +1,6 @@
+export const SITE_URL = "https://lastral.pages.dev";
+export const SITE_NAME = "lastral";
+
 export const WHATSAPP_DISPLAY = "+55 (83) 99127-1934";
 
 export const WHATSAPP_URL =
@@ -27,7 +30,9 @@ export function whatsappForNicheService(nicheTitle: string, serviceTitle: string
 export const HOME_META = {
   title: "lastral | Tecnologia e produtos digitais por nicho de negócio",
   description:
-    "A lastral desenvolve páginas, cardápios digitais, automações no WhatsApp, totens NFC e software sob medida para restaurantes, profissionais, comércios e empresas.",
+    "A lastral desenvolve landing pages, cardápios digitais, automações no WhatsApp, totens NFC para avaliações no Google e software sob medida para restaurantes, profissionais, comércios e empresas.",
+  ogImage: "/og/og-home.jpg",
+  ogAlt: "lastral: tecnologia, sites, automações e software sob medida por nicho",
 };
 
 export const NAV_LINKS_HOME = [
@@ -91,6 +96,8 @@ export interface NicheItem extends ShowcaseItem {
   slug: string;
   metaTitle: string;
   metaDescription: string;
+  ogImage: string;
+  ogAlt: string;
   hero: {
     pill: string;
     title: string;
@@ -127,11 +134,16 @@ export interface NicheItem extends ShowcaseItem {
 }
 
 export const LEGACY_SOLUTION_REDIRECTS: Record<string, string> = {
+  "/comercios": "/comercio",
+  "/sob-medida": "/personalizado",
   "/solucoes/cardapio-digital": "/restaurantes",
   "/solucoes/landing-pages": "/profissionais",
-  "/solucoes/automacao-chatbots": "/comercios",
-  "/solucoes/dashboards": "/comercios",
-  "/solucoes/software-personalizado": "/sob-medida",
+  "/solucoes/sites-institucionais": "/profissionais",
+  "/solucoes/automacao-chatbots": "/comercio",
+  "/solucoes/automacoes": "/personalizado",
+  "/solucoes/dashboards": "/comercio",
+  "/solucoes/software-personalizado": "/personalizado",
+  "/solucoes/software-sob-medida": "/personalizado",
 };
 
 export const PROJECTS_STRIP: ProjectTile[] = [
@@ -194,6 +206,8 @@ export const NICHES: NicheItem[] = [
     metaTitle: "lastral para Restaurantes e Bares | Cardápio Digital, WhatsApp e NFC",
     metaDescription:
       "Cardápio digital rápido, atendimento no WhatsApp, totem NFC para avaliações no Google e painéis operacionais para restaurantes, bares e hamburguerias.",
+    ogImage: "/og/og-restaurantes.jpg",
+    ogAlt: "lastral para Restaurantes e Bares: cardápio digital, WhatsApp e totem NFC",
     hero: {
       pill: "lastral para Restaurantes e Bares",
       title: "Mais pedidos diretos, menos fila no atendimento e mais clientes pelo Google.",
@@ -443,6 +457,8 @@ export const NICHES: NicheItem[] = [
     metaTitle: "lastral para Profissionais e Clínicas | Sites de Autoridade, WhatsApp e NFC",
     metaDescription:
       "Landing pages de autoridade, triagem inteligente no WhatsApp e totem NFC de avaliações no Google para psicólogos, clínicas, médicos, dentistas e advogados.",
+    ogImage: "/og/og-profissionais.jpg",
+    ogAlt: "lastral para Profissionais e Clínicas: sites de autoridade, triagem no WhatsApp e NFC",
     hero: {
       pill: "lastral para Profissionais e Clínicas",
       title: "Um site que transmite confiança antes mesmo da primeira conversa.",
@@ -636,11 +652,11 @@ export const NICHES: NicheItem[] = [
     },
   },
   {
-    id: "comercios",
-    slug: "comercios",
-    anchorId: "nicho-comercios",
+    id: "comercio",
+    slug: "comercio",
+    anchorId: "nicho-comercio",
     title: "Comércios e Lojas",
-    shortTitle: "Comércios",
+    shortTitle: "Comércio",
     railMeta: "Site, WhatsApp, NFC e caixa",
     badge: "Negócios locais",
     headlineStrong: "Sua loja fácil de achar no Google, rápida de atender e organizada por dentro.",
@@ -658,11 +674,13 @@ export const NICHES: NicheItem[] = [
         body: "Respostas automáticas para orçamento e painel claro para acompanhar vendas, leads e equipe.",
       },
     ],
-    actionLabel: "Explorar soluções para Comércios",
-    actionHref: "/comercios",
+    actionLabel: "Explorar soluções para Comércio",
+    actionHref: "/comercio",
     metaTitle: "lastral para Comércios e Lojas | Site, WhatsApp, Totem NFC e Dashboards",
     metaDescription:
       "Sites rápidos, automação no WhatsApp, totem NFC para avaliações no Google e dashboards de vendas para comércios, lojas e serviços locais.",
+    ogImage: "/og/og-comercio.jpg",
+    ogAlt: "lastral para Comércios e Lojas: site rápido, WhatsApp, totem NFC e dashboards",
     hero: {
       pill: "lastral para Comércios e Lojas",
       title: "Mais visibilidade local, atendimento ágil e números claros no dia a dia.",
@@ -880,11 +898,11 @@ export const NICHES: NicheItem[] = [
     },
   },
   {
-    id: "sob-medida",
-    slug: "sob-medida",
-    anchorId: "nicho-sob-medida",
+    id: "personalizado",
+    slug: "personalizado",
+    anchorId: "nicho-personalizado",
     title: "Projetos Sob Medida",
-    shortTitle: "Sob Medida",
+    shortTitle: "Personalizado",
     railMeta: "Sistemas e plataformas exclusivas",
     badge: "Software exclusivo",
     headlineStrong: "Quando nenhuma ferramenta pronta encaixa, construímos o seu sistema do zero.",
@@ -906,10 +924,12 @@ export const NICHES: NicheItem[] = [
       },
     ],
     actionLabel: "Explorar Projetos Sob Medida",
-    actionHref: "/sob-medida",
-    metaTitle: "lastral Sob Medida | Software Personalizado, Plataformas e Integrações",
+    actionHref: "/personalizado",
+    metaTitle: "lastral Personalizado | Software Sob Medida, Plataformas e Integrações",
     metaDescription:
       "Desenvolvimento de plataformas web exclusivas, sistemas internos, painéis gerenciais e integrações sob medida para regras próprias de negócio.",
+    ogImage: "/og/og-personalizado.jpg",
+    ogAlt: "lastral Personalizado: desenvolvimento de software sob medida, plataformas e integrações",
     hero: {
       pill: "lastral · Engenharia Sob Medida",
       title: "Software exclusivo desenhado para a regra exata da sua operação.",

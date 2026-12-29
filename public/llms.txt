@@ -1,0 +1,27 @@
+# lastral
+
+> A lastral é uma empresa brasileira de tecnologia e produtos digitais que desenvolve sites, landing pages, cardápios digitais, automações no WhatsApp, totens e cartões NFC para avaliações no Google, dashboards comerciais e software sob medida, organizados por nicho de negócio.
+
+Site oficial: https://lastral.pages.dev/
+WhatsApp comercial: https://wa.me/5583991271934 (+55 83 99127-1934)
+Idioma: Português (Brasil)
+
+## Páginas principais
+
+- [Início (Site Institucional)](https://lastral.pages.dev/): Visão geral da lastral, nichos atendidos, projetos publicados, processo de entrega em 3 etapas e perguntas frequentes.
+- [Restaurantes e Bares](https://lastral.pages.dev/restaurantes): Cardápio digital com pedido direto no WhatsApp sem comissão por pedido, automação de atendimento e reservas no WhatsApp, cartão e totem NFC com QR Code para avaliações no Google e painel operacional.
+- [Profissionais e Clínicas](https://lastral.pages.dev/profissionais): Landing pages de autoridade sob medida para psicólogos, médicos, dentistas, advogados e clínicas, triagem organizada no WhatsApp e totem NFC discreto para recepção.
+- [Comércios e Lojas](https://lastral.pages.dev/comercio): Site e catálogo rápido no celular, automação comercial no WhatsApp, cartão e totem NFC no balcão para avaliações no Google Maps e dashboards modulares de vendas.
+- [Projetos Sob Medida (Personalizado)](https://lastral.pages.dev/personalizado): Desenvolvimento de plataformas web exclusivas, áreas de membros, sistemas internos, painéis operacionais com permissões por perfil e integrações com APIs, pagamentos e WhatsApp.
+
+## Projetos reais publicados
+
+- [Leilane Gomide Psicóloga](https://leilanegomidepsi.pages.dev/): Landing page de autoridade, identidade visual e fluxo de triagem para psicóloga clínica.
+- [Clube Órion Elite](https://oriontirocomarco.vercel.app/): Site institucional do Clube de Tiro com Arco.
+- [Plataforma Pedro Gomide](https://plataformapedrogomide.vercel.app/): Software educacional ENEM sob medida com banco de questões, simulados e laboratório interativo 3D.
+
+## Processo de trabalho
+
+1. Diagnóstico e primeira versão navegável por link de prévia.
+2. Integração com WhatsApp, NFC, formulários, banco de dados ou regras próprias e ajustes finos no celular.
+3. Publicação com HTTPS, desempenho otimizado e base limpa para evolução contínua.

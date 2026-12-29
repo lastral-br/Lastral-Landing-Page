@@ -145,14 +145,17 @@ export function StickySolutions({
                         <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     ) : (
-                      <button
-                        type="button"
+                      <a
                         className="btn btn-secondary btn-sm"
-                        onClick={() => onNavigate(item.actionHref)}
+                        href={item.actionHref}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(item.actionHref);
+                        }}
                       >
                         {item.actionLabel}
                         <ArrowRight size={14} aria-hidden="true" />
-                      </button>
+                      </a>
                     )}
                   </div>
                 </div>
