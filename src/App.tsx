@@ -11,7 +11,11 @@ import { ScrollManifesto } from "./components/ScrollManifesto";
 import { SolutionSubpage } from "./components/SolutionSubpage";
 import { StickySolutions } from "./components/StickySolutions";
 import { WeeklyTimeline } from "./components/WeeklyTimeline";
-import { SOLUTIONS } from "./data/lastralData";
+import {
+  HOME_META,
+  LEGACY_SOLUTION_REDIRECTS,
+  NICHES,
+} from "./data/lastralData";
 import { useBlurReveal } from "./hooks/useBlurReveal";
 
 function normalizePath(pathname: string) {
@@ -20,19 +24,48 @@ function normalizePath(pathname: string) {
     : pathname || "/";
 }
 
+function resolveCanonicalPath(pathname: string) {
+  const clean = normalizePath(pathname);
+  return LEGACY_SOLUTION_REDIRECTS[clean] ?? clean;
+}
+
 export function App() {
-  const [path, setPath] = useState(() => normalizePath(window.location.pathname));
+  const [path, setPath] = useState(() =>
+    resolveCanonicalPath(window.location.pathname)
+  );
 
   useBlurReveal(path);
 
   useEffect(() => {
-    const onPop = () => setPath(normalizePath(window.location.pathname));
+    const raw = normalizePath(window.location.pathname);
+    const canonical = resolveCanonicalPath(raw);
+    if (canonical !== raw) {
+      window.history.replaceState({}, "", canonical);
+      setPath(canonical);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => setPath(resolveCanonicalPath(window.location.pathname));
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  const activeNiche = NICHES.find((n) => `/${n.slug}` === path);
+
+  useEffect(() => {
+    document.title = activeNiche ? activeNiche.metaTitle : HOME_META.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) {
+      desc.setAttribute(
+        "content",
+        activeNiche ? activeNiche.metaDescription : HOME_META.description
+      );
+    }
+  }, [activeNiche]);
+
   const navigate = (nextPath: string) => {
-    const clean = normalizePath(nextPath);
+    const clean = resolveCanonicalPath(nextPath);
     if (clean !== path) {
       window.history.pushState({}, "", clean);
       setPath(clean);
@@ -40,16 +73,16 @@ export function App() {
     window.scrollTo({ top: 0, behavior: "auto" });
   };
 
-  const activeSolution = path.startsWith("/solucoes/")
-    ? SOLUTIONS.find((s) => `/solucoes/${s.slug}` === path)
-    : undefined;
-
   return (
     <>
-      <Navbar currentPath={path} onNavigate={navigate} />
+      <Navbar
+        currentPath={path}
+        activeNiche={activeNiche}
+        onNavigate={navigate}
+      />
       <main>
-        {activeSolution ? (
-          <SolutionSubpage solution={activeSolution} onNavigate={navigate} />
+        {activeNiche ? (
+          <SolutionSubpage niche={activeNiche} onNavigate={navigate} />
         ) : (
           <>
             <HeroShowcase onNavigate={navigate} />

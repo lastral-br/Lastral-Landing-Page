@@ -1,16 +1,29 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SOLUTIONS, WHATSAPP_URL } from "../data/lastralData";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  NICHES,
+  WHATSAPP_URL,
+  type ShowcaseItem,
+} from "../data/lastralData";
 
 interface HeroShowcaseProps {
   onNavigate: (path: string) => void;
+  pill?: string;
+  pillHref?: string;
+  title?: string;
+  subtitle?: string;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  backToHomeLabel?: string;
+  items?: ShowcaseItem[];
+  initialIndex?: number;
+  deckAriaLabel?: string;
+  onCenterClick?: (item: ShowcaseItem) => void;
 }
 
 const AUTO_CYCLE_MS = 2000;
-const INITIAL_INDEX = Math.max(
-  0,
-  SOLUTIONS.findIndex((item) => item.id === "software-personalizado")
-);
 
 function getDeckPositionClass(index: number, activeIndex: number, total: number) {
   let diff = index - activeIndex;
@@ -20,37 +33,98 @@ function getDeckPositionClass(index: number, activeIndex: number, total: number)
   if (diff === 0) return "pos-center";
   if (diff === -1) return "pos-left-1";
   if (diff === 1) return "pos-right-1";
+  if (total === 4 && Math.abs(diff) === 2) return "pos-back";
   if (diff <= -2) return "pos-left-2";
   return "pos-right-2";
 }
 
-export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
-  const [activeIndex, setActiveIndex] = useState(INITIAL_INDEX);
+export function HeroShowcase({
+  onNavigate,
+  pill = "Tecnologia pensada para o seu nicho",
+  pillHref = "#solucoes",
+  title = "Desenvolvemos o produto que sua empresa precisa para crescer.",
+  subtitle = "Soluções sob medida para restaurantes, profissionais, comércios locais e operações exclusivas, com entrega rápida e foco em resultado.",
+  primaryCtaLabel = "Conversar sobre o seu projeto",
+  primaryCtaHref = WHATSAPP_URL,
+  secondaryCtaLabel = "Ver nichos atendidos",
+  secondaryCtaHref = "#solucoes",
+  backToHomeLabel,
+  items = NICHES,
+  initialIndex,
+  deckAriaLabel = "Vitrine interativa dos nichos e soluções lastral",
+  onCenterClick,
+}: HeroShowcaseProps) {
+  const defaultIdx =
+    initialIndex ??
+    Math.max(
+      0,
+      items.findIndex((item) => item.id === "sob-medida")
+    );
+  const [activeIndex, setActiveIndex] = useState(defaultIdx);
   const [isPaused, setIsPaused] = useState(false);
 
+  // Reset active index when navigating between Home and different Niche pages
   useEffect(() => {
-    if (isPaused) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setActiveIndex(defaultIdx);
+    setIsPaused(false);
+  }, [defaultIdx, items]);
+
+  useEffect(() => {
+    if (isPaused || items.length <= 1) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
     const id = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SOLUTIONS.length);
+      setActiveIndex((prev) => (prev + 1) % items.length);
     }, AUTO_CYCLE_MS);
     return () => window.clearInterval(id);
-  }, [activeIndex, isPaused]);
+  }, [activeIndex, isPaused, items.length]);
+
+  const handleCenterAction = (item: ShowcaseItem) => {
+    if (onCenterClick) {
+      onCenterClick(item);
+      return;
+    }
+    if (item.actionHref.startsWith("#")) {
+      const el = document.getElementById(item.actionHref.slice(1));
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (item.actionExternal) {
+      window.open(item.actionHref, "_blank", "noopener,noreferrer");
+      return;
+    }
+    onNavigate(item.actionHref);
+  };
 
   return (
     <section id="topo" className="hero-section" aria-labelledby="hero-heading">
       <div className="container">
         <div className="hero-header">
+          {backToHomeLabel && (
+            <div className="hero-back-row blur-reveal" style={{ "--reveal-delay": "0ms" } as CSSProperties}>
+              <button
+                type="button"
+                className="subpage-back hero-back-btn"
+                onClick={() => onNavigate("/")}
+              >
+                <ArrowLeft size={15} aria-hidden="true" />
+                <span>{backToHomeLabel}</span>
+              </button>
+            </div>
+          )}
+
           <a
-            href="#solucoes"
+            href={pillHref}
             className="hero-pill-beam blur-reveal"
             style={{ "--reveal-delay": "0ms" } as CSSProperties}
           >
             <span className="hero-pill-inner">
               <span className="hero-pill-dot" aria-hidden="true" />
-              <span>Produtos digitais para escalar operações</span>
+              <span>{pill}</span>
               <ArrowRight size={13} aria-hidden="true" />
             </span>
           </a>
@@ -60,15 +134,14 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
             className="h1-display blur-reveal"
             style={{ "--reveal-delay": "50ms" } as CSSProperties}
           >
-            Desenvolvemos o produto que sua empresa precisa para crescer.
+            {title}
           </h1>
 
           <p
             className="hero-subtitle blur-reveal"
             style={{ "--reveal-delay": "100ms" } as CSSProperties}
           >
-            Criamos landing pages rápidas, software personalizado, automações no
-            WhatsApp, dashboards e cardápios digitais.
+            {subtitle}
           </p>
 
           <div
@@ -77,15 +150,15 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
           >
             <a
               className="btn btn-blue"
-              href={WHATSAPP_URL}
+              href={primaryCtaHref}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Conversar sobre o seu projeto
+              {primaryCtaLabel}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-            <a className="btn btn-secondary" href="#solucoes">
-              Ver soluções
+            <a className="btn btn-secondary" href={secondaryCtaHref}>
+              {secondaryCtaLabel}
             </a>
           </div>
         </div>
@@ -96,9 +169,9 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="apple-deck-stage" aria-label="Vitrine interativa das soluções lastral">
-            {SOLUTIONS.map((item, idx) => {
-              const posClass = getDeckPositionClass(idx, activeIndex, SOLUTIONS.length);
+          <div className="apple-deck-stage" aria-label={deckAriaLabel}>
+            {items.map((item, idx) => {
+              const posClass = getDeckPositionClass(idx, activeIndex, items.length);
               const isCenter = idx === activeIndex;
               return (
                 <div
@@ -106,21 +179,21 @@ export function HeroShowcase({ onNavigate }: HeroShowcaseProps) {
                   className={`apple-window ${posClass}`}
                   onClick={
                     isCenter
-                      ? () => onNavigate(`/solucoes/${item.slug}`)
+                      ? () => handleCenterAction(item)
                       : () => setActiveIndex(idx)
                   }
                   role="button"
-                  tabIndex={0}
+                  tabIndex={posClass === "pos-back" ? -1 : 0}
                   aria-label={
                     isCenter
-                      ? `Abrir página de ${item.title}`
+                      ? `Ver detalhes de ${item.title}`
                       : `Trazer ${item.title} para o centro`
                   }
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
                       if (isCenter) {
-                        onNavigate(`/solucoes/${item.slug}`);
+                        handleCenterAction(item);
                       } else {
                         setActiveIndex(idx);
                       }

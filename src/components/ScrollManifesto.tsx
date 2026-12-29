@@ -1,5 +1,13 @@
 import { useEffect, useRef } from "react";
-import { MANIFESTO_SEGMENTS } from "../data/lastralData";
+import {
+  MANIFESTO_SEGMENTS,
+  type ManifestoSegment,
+} from "../data/lastralData";
+
+interface ScrollManifestoProps {
+  eyebrow?: string;
+  segments?: ManifestoSegment[];
+}
 
 function clamp01(v: number) {
   return Math.max(0, Math.min(1, v));
@@ -19,7 +27,10 @@ function wordOpacity(progress: number, index: number, total: number) {
   return 0.16 + 0.84 * local;
 }
 
-export function ScrollManifesto() {
+export function ScrollManifesto({
+  eyebrow = "Por que lastral",
+  segments = MANIFESTO_SEGMENTS,
+}: ScrollManifestoProps) {
   const paragraphRef = useRef<HTMLParagraphElement | null>(null);
   const wordsRef = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -27,8 +38,11 @@ export function ScrollManifesto() {
     const p = paragraphRef.current;
     if (!p) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const total = MANIFESTO_SEGMENTS.length;
+    wordsRef.current = wordsRef.current.slice(0, segments.length);
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const total = segments.length;
 
     if (prefersReduced) {
       wordsRef.current.forEach((el) => {
@@ -83,20 +97,20 @@ export function ScrollManifesto() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [segments]);
 
   return (
-    <section className="manifesto-section" aria-label="Posicionamento lastral">
+    <section className="manifesto-section" aria-label={eyebrow}>
       <div className="container manifesto-inner">
-        <p className="eyebrow blur-reveal">Por que lastral</p>
+        <p className="eyebrow blur-reveal">{eyebrow}</p>
         <p
           ref={paragraphRef}
           className="manifesto-text"
-          aria-label={MANIFESTO_SEGMENTS.map((s) => s.text).join(" ")}
+          aria-label={segments.map((s) => s.text).join(" ")}
         >
-          {MANIFESTO_SEGMENTS.map((seg, i) => (
+          {segments.map((seg, i) => (
             <span
-              key={i}
+              key={`${seg.text}-${i}`}
               ref={(el) => {
                 wordsRef.current[i] = el;
               }}

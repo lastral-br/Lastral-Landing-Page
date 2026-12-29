@@ -2,18 +2,38 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { WHATSAPP_URL } from "../data/lastralData";
 
+interface MagneticCtaProps {
+  eyebrow?: string;
+  titlePrefix?: string;
+  titleAccent?: string;
+  titleSuffix?: string;
+  sub?: string;
+  buttonLabel?: string;
+  href?: string;
+}
+
 function clamp01(v: number) {
   return Math.max(0, Math.min(1, v));
 }
 
-export function MagneticCta() {
+export function MagneticCta({
+  eyebrow = "Próximo passo",
+  titlePrefix = "Veja ",
+  titleAccent = "seu briefing",
+  titleSuffix = " virar produto no ar.",
+  sub = "Traga o cenário real do seu negócio para uma conversa rápida e receba um plano claro de primeira entrega com prazo e escopo fechados.",
+  buttonLabel = "Chamar no WhatsApp",
+  href = WHATSAPP_URL,
+}: MagneticCtaProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const card = cardRef.current;
     if (!card) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     if (prefersReduced) {
       card.style.setProperty("--orb-x", "32%");
       card.style.setProperty("--orb-y", "35%");
@@ -77,22 +97,20 @@ export function MagneticCta() {
           <div className="cta-dots" aria-hidden="true" />
 
           <div className="cta-content blur-reveal">
-            <p className="eyebrow">Próximo passo</p>
+            <p className="eyebrow">{eyebrow}</p>
             <h2 id="cta-heading" className="cta-title">
-              Veja <span>seu briefing</span> virar produto no ar.
+              {titlePrefix}
+              <span>{titleAccent}</span>
+              {titleSuffix}
             </h2>
-            <p className="cta-sub">
-              Traga o cenário real do seu negócio para uma conversa rápida e
-              receba um plano claro de primeira entrega com prazo e escopo
-              fechados.
-            </p>
+            <p className="cta-sub">{sub}</p>
             <a
               className="btn btn-blue"
-              href={WHATSAPP_URL}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Chamar no WhatsApp
+              {buttonLabel}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>

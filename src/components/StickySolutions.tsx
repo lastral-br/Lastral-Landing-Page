@@ -1,20 +1,36 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { SOLUTIONS } from "../data/lastralData";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { NICHES, type ShowcaseItem } from "../data/lastralData";
 
 interface StickySolutionsProps {
   onNavigate: (path: string) => void;
+  eyebrow?: string;
+  heading?: string;
+  lead?: string;
+  railAriaLabel?: string;
+  items?: ShowcaseItem[];
 }
 
-export function StickySolutions({ onNavigate }: StickySolutionsProps) {
-  const [activeId, setActiveId] = useState(SOLUTIONS[0].id);
+export function StickySolutions({
+  onNavigate,
+  eyebrow = "Nichos que atendemos",
+  heading = "Escolha o seu segmento e veja as soluções feitas para a sua rotina.",
+  lead = "Em vez de uma lista genérica de serviços técnicos, organizamos cada entrega para a realidade comercial de quem compra.",
+  railAriaLabel = "Navegação dos nichos",
+  items = NICHES,
+}: StickySolutionsProps) {
+  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const railRef = useRef<HTMLElement | null>(null);
   const railItemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
-    const sections = SOLUTIONS.map((item) =>
-      document.getElementById(item.anchorId)
-    ).filter((el): el is HTMLElement => Boolean(el));
+    setActiveId(items[0]?.id ?? "");
+  }, [items]);
+
+  useEffect(() => {
+    const sections = items
+      .map((item) => document.getElementById(item.anchorId))
+      .filter((el): el is HTMLElement => Boolean(el));
 
     if (!sections.length) return;
 
@@ -24,7 +40,7 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]) {
-          const match = SOLUTIONS.find(
+          const match = items.find(
             (s) => s.anchorId === visible[0].target.id
           );
           if (match) setActiveId(match.id);
@@ -35,7 +51,7 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [items]);
 
   // Keep active horizontal pill centered inside the mobile sticky rail without triggering vertical scroll
   useEffect(() => {
@@ -52,7 +68,7 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
     });
   }, [activeId]);
 
-  const scrollToSolution = (anchorId: string, id: string) => {
+  const scrollToItem = (anchorId: string, id: string) => {
     setActiveId(id);
     const el = document.getElementById(anchorId);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -66,24 +82,21 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
     >
       <div className="sticky-header-band">
         <div className="container">
-          <p className="eyebrow blur-reveal">Nossas soluções</p>
+          <p className="eyebrow blur-reveal">{eyebrow}</p>
           <div className="sticky-header-row">
             <h2 id="solutions-heading" className="h2-editorial blur-reveal">
-              Soluções desenhadas para resolver problemas reais do seu negócio.
+              {heading}
             </h2>
-            <p className="lead-copy blur-reveal">
-              De páginas rápidas e automações no WhatsApp até software exclusivo
-              feito sob medida para a rotina da sua empresa.
-            </p>
+            <p className="lead-copy blur-reveal">{lead}</p>
           </div>
         </div>
       </div>
 
       <div className="container">
         <div className="sticky-shell">
-          <aside className="sticky-aside" aria-label="Navegação das soluções">
+          <aside className="sticky-aside" aria-label={railAriaLabel}>
             <nav ref={railRef} className="sticky-rail">
-              {SOLUTIONS.map((item) => {
+              {items.map((item) => {
                 const isActive = item.id === activeId;
                 return (
                   <button
@@ -93,7 +106,7 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
                     }}
                     type="button"
                     className={`sticky-rail-item ${isActive ? "is-active" : ""}`}
-                    onClick={() => scrollToSolution(item.anchorId, item.id)}
+                    onClick={() => scrollToItem(item.anchorId, item.id)}
                     aria-current={isActive ? "true" : undefined}
                   >
                     {item.title}
@@ -105,7 +118,7 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
           </aside>
 
           <div className="sticky-stream">
-            {SOLUTIONS.map((item) => (
+            {items.map((item) => (
               <article
                 key={item.id}
                 id={item.anchorId}
@@ -121,14 +134,26 @@ export function StickySolutions({ onNavigate }: StickySolutionsProps) {
                     <span>{item.headlineSoft}</span>
                   </h3>
                   <div className="stream-chapter-actions">
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      onClick={() => onNavigate(`/solucoes/${item.slug}`)}
-                    >
-                      Explorar solução
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </button>
+                    {item.actionExternal ? (
+                      <a
+                        className="btn btn-secondary btn-sm"
+                        href={item.actionHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.actionLabel}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => onNavigate(item.actionHref)}
+                      >
+                        {item.actionLabel}
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </button>
+                    )}
                   </div>
                 </div>
 

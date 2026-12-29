@@ -1,6 +1,6 @@
 import {
+  NICHES,
   PROJECTS_STRIP,
-  SOLUTIONS,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
 } from "../data/lastralData";
@@ -29,22 +29,22 @@ export function Footer({ onNavigate }: FooterProps) {
               <BrandMark height={24} />
             </a>
             <p className="footer-tagline">
-              Desenvolvemos landing pages, software personalizado, automações,
-              dashboards e cardápios digitais para empresas crescerem com
-              clareza.
+              Desenvolvemos soluções digitais sob medida por nicho de negócio:
+              restaurantes, profissionais, comércios locais e projetos
+              exclusivos.
             </p>
           </div>
 
           <div>
-            <p className="footer-col-title">Soluções</p>
+            <p className="footer-col-title">Nichos</p>
             <ul className="footer-links">
-              {SOLUTIONS.map((item) => (
+              {NICHES.map((item) => (
                 <li key={item.slug}>
                   <a
-                    href={`/solucoes/${item.slug}`}
+                    href={`/${item.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate(`/solucoes/${item.slug}`);
+                      onNavigate(`/${item.slug}`);
                     }}
                   >
                     {item.title}
@@ -81,15 +81,12 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/#processo"
+                  href="#processo"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate("/");
-                    window.setTimeout(() => {
-                      document
-                        .getElementById("processo")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }, 60);
+                    document
+                      .getElementById("processo")
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
                 >
                   Como trabalhamos
@@ -97,15 +94,12 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/#perguntas"
+                  href="#perguntas"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate("/");
-                    window.setTimeout(() => {
-                      document
-                        .getElementById("perguntas")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    }, 60);
+                    document
+                      .getElementById("perguntas")
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
                 >
                   Dúvidas frequentes
@@ -120,8 +114,8 @@ export function Footer({ onNavigate }: FooterProps) {
             © {new Date().getFullYear()} lastral. Todos os direitos reservados.
           </span>
           <span>
-            Landing Pages · Software Personalizado · Automação · Dashboards ·
-            Cardápio Digital
+            Restaurantes · Profissionais e Clínicas · Comércios · Projetos Sob
+            Medida
           </span>
         </div>
       </div>

@@ -1,9 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { FAQ_ITEMS } from "../data/lastralData";
+import { FAQ_ITEMS, type FaqItem } from "../data/lastralData";
 
-export function FaqAccordion() {
+interface FaqAccordionProps {
+  heading?: string;
+  lead?: string;
+  items?: FaqItem[];
+}
+
+export function FaqAccordion({
+  heading = "O que quase todo cliente pergunta na primeira conversa.",
+  lead = "Respostas diretas sobre nichos atendidos, prazo e como adaptamos cada solução ao seu negócio.",
+  items = FAQ_ITEMS,
+}: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number>(0);
+
+  useEffect(() => {
+    setOpenIndex(0);
+  }, [items]);
 
   return (
     <section
@@ -15,16 +29,15 @@ export function FaqAccordion() {
         <div className="blur-reveal">
           <p className="eyebrow">Perguntas frequentes</p>
           <h2 id="faq-heading" className="h2-editorial">
-            O que quase todo cliente pergunta na primeira conversa.
+            {heading}
           </h2>
           <p className="lead-copy" style={{ marginTop: "14px", maxWidth: "380px" }}>
-            Respostas diretas sobre prazo, formato de entrega e como adaptamos
-            cada solução ao seu negócio.
+            {lead}
           </p>
         </div>
 
         <div className="faq-list blur-reveal">
-          {FAQ_ITEMS.map((item, idx) => {
+          {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div

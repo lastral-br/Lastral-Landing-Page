@@ -1,207 +1,101 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import {
-  SOLUTIONS,
-  type SolutionItem,
-  whatsappForSolution,
-} from "../data/lastralData";
+import { ArrowRight } from "lucide-react";
+import { NICHES, type NicheItem, type ShowcaseItem } from "../data/lastralData";
+import { CoreCapabilities } from "./CoreCapabilities";
+import { DarkAuthority } from "./DarkAuthority";
+import { FaqAccordion } from "./FaqAccordion";
+import { HeroShowcase } from "./HeroShowcase";
 import { MagneticCta } from "./MagneticCta";
+import { ProjectsStrip } from "./ProjectsStrip";
+import { ScrollManifesto } from "./ScrollManifesto";
+import { StickySolutions } from "./StickySolutions";
 import { WeeklyTimeline } from "./WeeklyTimeline";
 
 interface SolutionSubpageProps {
-  solution: SolutionItem;
+  niche: NicheItem;
   onNavigate: (path: string) => void;
 }
 
-export function SolutionSubpage({ solution, onNavigate }: SolutionSubpageProps) {
-  const ctaLink = whatsappForSolution(solution.title);
-  const otherSolutions = SOLUTIONS.filter((s) => s.slug !== solution.slug);
+export function SolutionSubpage({ niche, onNavigate }: SolutionSubpageProps) {
+  const otherNiches = NICHES.filter((n) => n.slug !== niche.slug);
+
+  const handleHeroCenterClick = (item: ShowcaseItem) => {
+    const el = document.getElementById(item.anchorId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <div>
-      <section className="subpage-hero" aria-labelledby="subpage-title">
-        <div className="container">
-          <button
-            type="button"
-            className="subpage-back"
-            onClick={() => onNavigate("/")}
-          >
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>Voltar para a página inicial</span>
-          </button>
+      <HeroShowcase
+        onNavigate={onNavigate}
+        backToHomeLabel="Todos os nichos da lastral"
+        pill={niche.hero.pill}
+        pillHref="#solucoes"
+        title={niche.hero.title}
+        subtitle={niche.hero.subtitle}
+        primaryCtaLabel={niche.hero.primaryCtaLabel}
+        primaryCtaHref={niche.hero.whatsappUrl}
+        secondaryCtaLabel={niche.hero.secondaryCtaLabel}
+        secondaryCtaHref="#solucoes"
+        items={niche.solutions}
+        initialIndex={0}
+        deckAriaLabel={`Vitrine interativa de soluções para ${niche.title}`}
+        onCenterClick={handleHeroCenterClick}
+      />
 
-          <div className="subpage-hero-grid">
-            <div>
-              <p className="eyebrow blur-reveal">{solution.subpage.eyebrow}</p>
-              <h1 id="subpage-title" className="h1-display blur-reveal">
-                {solution.subpage.heroTitle}
-              </h1>
-              <p
-                className="lead-copy blur-reveal"
-                style={{ marginTop: "18px", maxWidth: "560px" }}
-              >
-                {solution.subpage.heroLead}
-              </p>
+      <ProjectsStrip
+        onNavigate={onNavigate}
+        label={niche.projectsStrip.label}
+        hint={niche.projectsStrip.hint}
+        items={niche.projectsStrip.items}
+      />
 
-              <div className="subpage-hero-actions blur-reveal">
-                <a
-                  className="btn btn-blue"
-                  href={ctaLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Falar sobre {solution.shortTitle}
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-                {solution.subpage.referenceLink && (
-                  <a
-                    className="btn btn-secondary"
-                    href={solution.subpage.referenceLink.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {solution.subpage.referenceLink.label}
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </div>
+      <ScrollManifesto
+        eyebrow={niche.manifestoEyebrow}
+        segments={niche.manifestoSegments}
+      />
 
-            <div className="subpage-preview-window media-reveal">
-              <div className="mac-chrome">
-                <div className="window-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="mac-chrome-title">{solution.title}</span>
-                <span className="mac-chrome-spacer" aria-hidden="true" />
-              </div>
-              <div className="apple-window-body">
-                <img
-                  src={solution.image}
-                  alt={solution.imageAlt}
-                  decoding="async"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StickySolutions
+        onNavigate={onNavigate}
+        eyebrow={niche.solutionsSection.eyebrow}
+        heading={niche.solutionsSection.heading}
+        lead={niche.solutionsSection.lead}
+        railAriaLabel={`Navegação das soluções para ${niche.title}`}
+        items={niche.solutions}
+      />
 
-      <section className="subpage-band">
-        <div className="container">
-          <p className="eyebrow blur-reveal">Entrega prática</p>
-          <h2 className="h2-editorial blur-reveal">
-            {solution.subpage.deliverablesTitle}
-          </h2>
+      <WeeklyTimeline />
+      <CoreCapabilities />
+      <DarkAuthority />
 
-          {solution.secondaryImage && (
-            <div
-              className="stream-canvas-dual media-reveal"
-              style={{ marginTop: "28px" }}
-            >
-              <figure className="stream-dual-item">
-                <div className="stream-canvas-frame">
-                  <img
-                    src={solution.image}
-                    alt={solution.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                {solution.galleryLabels && (
-                  <figcaption className="stream-dual-caption">
-                    {solution.galleryLabels[0]}
-                  </figcaption>
-                )}
-              </figure>
-              <figure className="stream-dual-item">
-                <div className="stream-canvas-frame">
-                  <img
-                    src={solution.secondaryImage}
-                    alt={solution.secondaryImageAlt ?? solution.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                {solution.galleryLabels && (
-                  <figcaption className="stream-dual-caption">
-                    {solution.galleryLabels[1]}
-                  </figcaption>
-                )}
-              </figure>
-            </div>
-          )}
+      <FaqAccordion
+        heading={niche.faqHeading}
+        lead={niche.faqLead}
+        items={niche.faqItems}
+      />
 
-          <div className="subpage-deliverables">
-            {solution.subpage.deliverables.map((item, idx) => (
-              <article key={item.title} className="subpage-card blur-reveal">
-                <span className="subpage-card-index">0{idx + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Horizontal hairline grid matching Home visual language */}
-      <section className="subpage-band subpage-forwho-band">
-        <div className="container">
-          <div className="subpage-forwho-head">
-            <div className="blur-reveal">
-              <p className="eyebrow">Quando escolher</p>
-              <h2 className="h2-editorial">{solution.subpage.forWhoTitle}</h2>
-            </div>
-            <p className="lead-copy blur-reveal">
-              Três sinais práticos de que {solution.shortTitle} é o passo certo
-              para o momento atual da sua operação.
-            </p>
-          </div>
-
-          <div className="subpage-forwho-grid">
-            {solution.subpage.forWho.map((point, idx) => (
-              <article
-                key={point}
-                className="subpage-forwho-cell blur-reveal"
-              >
-                <div className="subpage-forwho-top">
-                  <span className="subpage-forwho-num">
-                    CENÁRIO 0{idx + 1}
-                  </span>
-                  <span className="subpage-forwho-check" aria-hidden="true">
-                    <Check size={15} />
-                  </span>
-                </div>
-                <p>{point}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Horizontal solutions switcher matching ProjectsStrip hairline grid */}
       <section
         className="subpage-switcher-band"
-        aria-label="Outras soluções da lastral"
+        aria-label="Outros nichos atendidos pela lastral"
       >
         <div className="container">
           <div className="projects-strip-head blur-reveal">
             <span className="projects-strip-label">
-              Outras soluções da lastral
+              Outros nichos atendidos pela lastral
             </span>
             <span className="projects-strip-hint">
-              Explore o restante das frentes e veja como elas se complementam
+              Conheça as outras páginas dedicadas ou volte para a visão geral
             </span>
           </div>
 
-          <div className="subpage-switcher-grid">
-            {otherSolutions.map((other) => (
+          <div className="subpage-switcher-grid subpage-switcher-grid--3">
+            {otherNiches.map((other) => (
               <button
                 key={other.slug}
                 type="button"
                 className="subpage-switcher-tile"
-                onClick={() => onNavigate(`/solucoes/${other.slug}`)}
+                onClick={() => onNavigate(`/${other.slug}`)}
               >
                 <div className="project-tile-top">
                   <span className="project-tile-tag">{other.badge}</span>
@@ -219,8 +113,15 @@ export function SolutionSubpage({ solution, onNavigate }: SolutionSubpageProps) 
         </div>
       </section>
 
-      <WeeklyTimeline />
-      <MagneticCta />
+      <MagneticCta
+        eyebrow={niche.cta.eyebrow}
+        titlePrefix={niche.cta.titlePrefix}
+        titleAccent={niche.cta.titleAccent}
+        titleSuffix={niche.cta.titleSuffix}
+        sub={niche.cta.sub}
+        buttonLabel={niche.cta.buttonLabel}
+        href={niche.cta.href}
+      />
     </div>
   );
 }

@@ -1,17 +1,26 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { NAV_LINKS, WHATSAPP_URL } from "../data/lastralData";
+import {
+  NAV_LINKS_HOME,
+  NAV_LINKS_NICHE,
+  WHATSAPP_URL,
+  type NicheItem,
+} from "../data/lastralData";
 import { BrandMark } from "./BrandMark";
 
 interface NavbarProps {
   currentPath: string;
+  activeNiche?: NicheItem;
   onNavigate: (path: string) => void;
 }
 
-export function Navbar({ currentPath, onNavigate }: NavbarProps) {
+export function Navbar({ activeNiche, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const isHome = currentPath === "/";
+
+  const navLinks = activeNiche ? NAV_LINKS_NICHE : NAV_LINKS_HOME;
+  const secondaryLabel = activeNiche ? "Ver soluções" : "Ver nichos";
+  const ctaHref = activeNiche ? activeNiche.hero.whatsappUrl : WHATSAPP_URL;
 
   useEffect(() => {
     let prev = window.scrollY > 10;
@@ -29,12 +38,9 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
   const handleAnchor = (href: string) => {
     setOpen(false);
-    if (!isHome) {
-      onNavigate("/");
-      window.setTimeout(() => {
-        const el = document.querySelector(href);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 60);
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -56,15 +62,13 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </a>
 
         <nav className="nav-links" aria-label="Navegação principal">
-          {NAV_LINKS.map((item) => (
+          {navLinks.map((item) => (
             <a
               key={item.href}
-              href={isHome ? item.href : `/${item.href}`}
+              href={item.href}
               onClick={(e) => {
-                if (!isHome) {
-                  e.preventDefault();
-                  handleAnchor(item.href);
-                }
+                e.preventDefault();
+                handleAnchor(item.href);
               }}
             >
               {item.label}
@@ -75,19 +79,17 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <div className="nav-actions">
           <a
             className="btn btn-secondary"
-            href={isHome ? "#solucoes" : "/#solucoes"}
+            href="#solucoes"
             onClick={(e) => {
-              if (!isHome) {
-                e.preventDefault();
-                handleAnchor("#solucoes");
-              }
+              e.preventDefault();
+              handleAnchor("#solucoes");
             }}
           >
-            Ver soluções
+            {secondaryLabel}
           </a>
           <a
             className="btn btn-primary"
-            href={WHATSAPP_URL}
+            href={ctaHref}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -111,23 +113,33 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         className={`nav-mobile-drawer ${open ? "is-open" : ""}`}
         aria-label="Navegação móvel"
       >
-        {NAV_LINKS.map((item) => (
+        {navLinks.map((item) => (
           <a
             key={item.href}
-            href={isHome ? item.href : `/${item.href}`}
+            href={item.href}
             onClick={(e) => {
-              if (!isHome) {
-                e.preventDefault();
-              }
+              e.preventDefault();
               handleAnchor(item.href);
             }}
           >
             {item.label}
           </a>
         ))}
+        {activeNiche && (
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              setOpen(false);
+              onNavigate("/");
+            }}
+          >
+            Todos os nichos
+          </a>
+        )}
         <a
           className="btn btn-blue"
-          href={WHATSAPP_URL}
+          href={ctaHref}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setOpen(false)}

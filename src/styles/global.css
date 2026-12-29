@@ -532,6 +532,13 @@ button {
   cursor: pointer;
 }
 
+.apple-window.pos-back {
+  z-index: 5;
+  transform: translateX(0) scale(0.72);
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .apple-window.pos-left-1:hover {
     transform: translateX(-31%) scale(0.86);
@@ -2081,6 +2088,17 @@ button {
   color: var(--brand-blue);
 }
 
+.hero-back-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.hero-back-btn {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
 .subpage-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -2239,6 +2257,10 @@ button {
   border-left: 1px solid var(--hairline);
 }
 
+.subpage-switcher-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .subpage-switcher-tile {
   min-height: 122px;
   padding: 22px 24px;
@@ -2274,6 +2296,9 @@ button {
   }
   .subpage-switcher-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .subpage-switcher-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
